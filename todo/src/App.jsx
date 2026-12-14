@@ -30,17 +30,13 @@ export function App() {
  
  
   
-  const Restore = () => {
-    setTodo(restore);
-  };
+ 
   return (
     <div className="all">
       <h1>Todo</h1>
       <TopSection todo={todo} setTodo={setTodo}/>
       
-      <button className="restore-button" onClick={Restore}>
-        Restore
-      </button>
+      
     </div>
   );
 }

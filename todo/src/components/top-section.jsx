@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { BodySection } from "./body-section";
+import { LastSection } from "./last-section";
 
 export function TopSection({ todo, setTodo }) {
   const [deleted, setDelete] = useState([]);
   const [text, setText] = useState("");
   const [date, setDate] = useState("");
   const [restore, setRestore] = useState([]);
-
+console.log(restore)
   if (!deleted) {
     return null;
   }
@@ -33,6 +34,7 @@ export function TopSection({ todo, setTodo }) {
     }
     setText("");
     setDate("");
+    setRestore(todo)
   };
 
   const deleteAll = () => {
@@ -88,11 +90,12 @@ export function TopSection({ todo, setTodo }) {
               setText={setText}
               date={date}
               items={items}
+              setRestore={setRestore}
             />
           );
         })}
       </div>
-   
+      <LastSection setTodo={setTodo} restore={restore} />
     </>
   );
 }

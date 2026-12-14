@@ -8,16 +8,17 @@ export function BodySection({
   date,
   setText,
   items,
+  setRestore,
 }) {
   const [edit, setEdit] = useState("");
   const [editButton, setEditButton] = useState(false);
-  const findEdit =
-    edit &&
-    todo.find((items) => {
-      return items.id === edit;
-    });
+
 
   const toEdit = () => {
+
+    const findEdit = todo.find((items) => {
+      return items.id === edit;
+    });
     if (findEdit && text !== "" && date !== "") {
       findEdit.message = text;
       findEdit.date = date;
@@ -55,6 +56,7 @@ export function BodySection({
             style={{ backgroundColor: editButton ? "green" : "blue" }}
             onClick={() => {
               if (editButton === false) {
+                setRestore(todo.map((items)=>({...items})))
                 setEdit(items.id);
                 setEditButton(true);
               } else if (editButton === true) {
